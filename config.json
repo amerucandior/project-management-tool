@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ProjectManagement Config",
+  "description": "Runtime configuration for the stand-up / task-assignment / progress-monitor service. All fields can be overridden by environment variables (env vars take priority).",
+  "type": "object",
+  "properties": {
+    "mondayApiToken": {
+      "type": "string",
+      "description": "Monday.com personal API token. Override with MONDAY_API_TOKEN env var.",
+      "default": ""
+    },
+    "boardId": {
+      "type": "string",
+      "description": "Numeric string of the target Monday.com board ID. Override with BOARD_ID env var.",
+      "default": ""
+    },
+    "devsJsonUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "HTTP(S) URL returning a JSON array of developer objects. Override with DEVS_JSON_URL env var.",
+      "default": ""
+    },
+    "tasksJsonUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "HTTP(S) URL returning a JSON array of task objects. Override with TASKS_JSON_URL env var.",
+      "default": ""
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone name used for cron scheduling and date math. Override with TIMEZONE env var.",
+      "default": "UTC",
+      "examples": ["America/New_York", "Europe/London", "Asia/Tokyo", "UTC"]
+    },
+    "port": {
+      "type": "integer",
+      "description": "Port on which the Express HTTP server listens. Override with PORT env var.",
+      "default": 3000,
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "mondayApiVersion": {
+      "type": "string",
+      "description": "Monday.com API-Version header value. Override with MONDAY_API_VERSION env var.",
+      "default": "2025-04"
+    },
+    "standup": {
+      "type": "object",
+      "description": "Configuration for the weekly stand-up feature.",
+      "properties": {
+        "cronExpression": {
+          "type": "string",
+          "description": "Cron expression for the stand-up creation job (evaluated in `timezone`). Default: Monday 09:00.",
+          "default": "0 9 * * 1"
+        },
+        "boardGroupId": {
+          "type": "string",
+          "description": "Monday.com group ID where stand-up items are created. Leave empty to auto-create a 'Stand-ups' group.",
+          "default": ""
+        },
+        "agendaTemplate": {
+          "type": "string",
+          "description": "Pre-filled template text for the Agenda column.",
+          "default": "1. What did you accomplish last week?\n2. What are you working on this week?\n3. Any blockers or impediments?"
+        }
+      },
+      "default": {}
+    },
+    "tasks": {
+      "type": "object",
+      "description": "Configuration for the task-assignment feature.",
+      "properties": {
+        "cronExpression": {
+          "type": "string",
+          "description": "Cron expression for the task-assignment job (evaluated in `timezone`). Default: Monday 09:30.",
+          "default": "30 9 * * 1"
+        },
+        "boardGroupId": {
+          "type": "string",
+          "description": "Monday.com group ID where task items are created. Leave empty to auto-create a 'Tasks' group.",
+          "default": ""
+        },
+        "dueDaysWindow": {
+          "type": "integer",
+          "description": "Only assign tasks whose due_date falls within this many days from today.",
+          "default": 7,
+          "minimum": 1
+        }
+      },
+      "default": {}
+    },
+    "progress": {
+      "type": "object",
+      "description": "Configuration for the daily progress-monitoring feature.",
+      "properties": {
+        "cronExpression": {
+          "type": "string",
+          "description": "Cron expression for the progress-monitor job (evaluated in `timezone`). Default: daily 18:00.",
+          "default": "0 18 * * *"
+        },
+        "boardGroupId": {
+          "type": "string",
+          "description": "Monday.com group ID where progress-report items are created. Leave empty to auto-create a 'Reports' group.",
+          "default": ""
+        },
+        "laggingDaysThreshold": {
+          "type": "integer",
+          "description": "A task is flagged as lagging when days_to_due is <= this value and status is not Done.",
+          "default": 2,
+          "minimum": 0
+        }
+      },
+      "default": {}
+    },
+    "retry": {
+      "type": "object",
+      "description": "Exponential back-off settings applied to every Monday.com GraphQL call.",
+      "properties": {
+        "maxAttempts": {
+          "type": "integer",
+          "description": "Maximum number of call attempts before giving up.",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10
+        },
+        "baseDelayMs": {
+          "type": "integer",
+          "description": "Base delay in milliseconds between attempts (doubles on each retry, ±10% jitter applied).",
+          "default": 500,
+          "minimum": 100
+        }
+      },
+      "default": {}
+    },
+    "columnIds": {
+      "type": "object",
+      "description": "Board-specific Monday.com column IDs. MUST be updated after inspecting your board schema (run the discovery curl in README.md). All values are placeholders.",
+      "properties": {
+        "standup": {
+          "type": "object",
+          "description": "Column IDs for stand-up items.",
+          "properties": {
+            "date":         { "type": "string", "default": "{{COL_STANDUP_DATE_ID}}" },
+            "participants": { "type": "string", "default": "{{COL_STANDUP_PARTICIPANTS_ID}}" },
+            "agenda":       { "type": "string", "default": "{{COL_STANDUP_AGENDA_ID}}" }
+          },
+          "default": {}
+        },
+        "tasks": {
+          "type": "object",
+          "description": "Column IDs for task items.",
+          "properties": {
+            "taskId":   { "type": "string", "default": "{{COL_TASK_TASKID_ID}}" },
+            "status":   { "type": "string", "default": "{{COL_TASK_STATUS_ID}}" },
+            "assignee": { "type": "string", "default": "{{COL_TASK_ASSIGNEE_ID}}" },
+            "effort":   { "type": "string", "default": "{{COL_TASK_EFFORT_ID}}" },
+            "dueDate":  { "type": "string", "default": "{{COL_TASK_DUEDATE_ID}}" },
+            "priority": { "type": "string", "default": "{{COL_TASK_PRIORITY_ID}}" },
+            "skillTags":{ "type": "string", "default": "{{COL_TASK_SKILLTAGS_ID}}" }
+          },
+          "default": {}
+        },
+        "reports": {
+          "type": "object",
+          "description": "Column IDs for progress-report items.",
+          "properties": {
+            "date":    { "type": "string", "default": "{{COL_REPORT_DATE_ID}}" },
+            "summary": { "type": "string", "default": "{{COL_REPORT_SUMMARY_ID}}" }
+          },
+          "default": {}
+        },
+        "priorityLabels": {
+          "type": "object",
+          "description": "Maps numeric priority (1–5) to the label text used in the Priority dropdown column.",
+          "default": {
+            "1": "Minimal",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical"
+          }
+        }
+      },
+      "default": {}
+    },
+
+    "tasksData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "required_skill_tags",
+          "estimated_effort_hours",
+          "due_date",
+          "priority"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "required_skill_tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "estimated_effort_hours": { "type": "number" },
+          "due_date": { "type": "string", "format": "date-time" },
+          "priority": { "type": "integer" }
+        }
+      }
+    }
+  },
+
+  "columnIds": {
+    "standup": {
+      "date":         "date_mm2w6fef",
+      "participants": "multiple_person_mm2wpdbq",
+      "agenda":       "text_mm2wm0p0"
+    },
+    "tasks": {
+      "taskId":    "text_mm2w5n7r",
+      "status":    "color_mm2w2axq",
+      "assignee":  "multiple_person_mm2wcmna",
+      "effort":    "numeric_mm30bv5k",
+      "dueDate":   "date_mm3085rv",
+      "priority":  "color_mm2wdnd",
+      "skillTags": "text_mm30atzt"
+    },
+    "reports": {
+      "date":    "date_mm30p64t",
+      "summary": "text_mm302nst"
+    }
+  }
+}

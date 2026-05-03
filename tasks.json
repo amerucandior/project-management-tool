@@ -1,0 +1,130 @@
+[
+  {
+    "id": "TASK-001",
+    "title": "Set up CI/CD pipeline for production deploy",
+    "description": "Configure GitHub Actions to build, test, and deploy the main branch to AWS ECS. Include rollback strategy and Slack deploy notifications.",
+    "required_skill_tags": [
+      "docker",
+      "aws",
+      "ci-cd"
+    ],
+    "estimated_effort_hours": 6,
+    "due_date": "2026-05-04T09:00:00.000Z",
+    "priority": 5
+  },
+  {
+    "id": "TASK-002",
+    "title": "Build user authentication API",
+    "description": "Implement JWT-based login, registration, and token refresh endpoints using Express and Postgres. Include rate limiting and bcrypt password hashing.",
+    "required_skill_tags": [
+      "nodejs",
+      "postgres",
+      "express"
+    ],
+    "estimated_effort_hours": 8,
+    "due_date": "2026-05-05T09:00:00.000Z",
+    "priority": 5
+  },
+  {
+    "id": "TASK-003",
+    "title": "Design and build the onboarding UI flow",
+    "description": "Create multi-step onboarding wizard in React with form validation, progress indicator, and mobile-responsive layout. Match the Figma design spec.",
+    "required_skill_tags": [
+      "react",
+      "typescript",
+      "figma"
+    ],
+    "estimated_effort_hours": 10,
+    "due_date": "2026-05-06T09:00:00.000Z",
+    "priority": 4
+  },
+  {
+    "id": "TASK-004",
+    "title": "GraphQL API for dashboard data",
+    "description": "Build a GraphQL schema and resolvers for the analytics dashboard. Expose team activity, task completion rates, and burndown data from MongoDB.",
+    "required_skill_tags": [
+      "graphql",
+      "nodejs",
+      "mongodb"
+    ],
+    "estimated_effort_hours": 12,
+    "due_date": "2026-05-07T09:00:00.000Z",
+    "priority": 4
+  },
+  {
+    "id": "TASK-005",
+    "title": "Write end-to-end tests for the checkout flow",
+    "description": "Cover the full purchase journey using Cypress: add to cart, apply coupon, payment form, confirmation email. Run against staging environment.",
+    "required_skill_tags": [
+      "cypress",
+      "jest"
+    ],
+    "estimated_effort_hours": 6,
+    "due_date": "2026-05-03T09:00:00.000Z",
+    "priority": 3
+  },
+  {
+    "id": "TASK-006",
+    "title": "Postgres query optimisation",
+    "description": "Profile the top 10 slowest queries using pg_stat_statements. Add missing indexes, rewrite N+1 patterns, and document query plans before and after.",
+    "required_skill_tags": [
+      "postgres",
+      "python"
+    ],
+    "estimated_effort_hours": 5,
+    "due_date": "2026-05-03T09:00:00.000Z",
+    "priority": 4
+  },
+  {
+    "id": "TASK-007",
+    "title": "Kubernetes resource limits and autoscaling",
+    "description": "Set CPU/memory requests and limits on all deployments. Configure Horizontal Pod Autoscaler for the API service. Validate with load test.",
+    "required_skill_tags": [
+      "kubernetes",
+      "docker",
+      "terraform"
+    ],
+    "estimated_effort_hours": 7,
+    "due_date": "2026-05-04T09:00:00.000Z",
+    "priority": 3
+  },
+  {
+    "id": "TASK-008",
+    "title": "Dark mode implementation",
+    "description": "Add a dark/light theme toggle using CSS custom properties and React context. Persist preference in localStorage. Audit all components for contrast compliance.",
+    "required_skill_tags": [
+      "react",
+      "css",
+      "typescript"
+    ],
+    "estimated_effort_hours": 4,
+    "due_date": "2026-05-05T09:00:00.000Z",
+    "priority": 2
+  },
+  {
+    "id": "TASK-009",
+    "title": "Redis caching layer for session management",
+    "description": "Replace in-memory session store with Redis. Configure TTL policies, add cache invalidation on logout, and document the key schema.",
+    "required_skill_tags": [
+      "redis",
+      "python",
+      "django"
+    ],
+    "estimated_effort_hours": 5,
+    "due_date": "2026-05-05T09:00:00.000Z",
+    "priority": 3
+  },
+  {
+    "id": "TASK-010",
+    "title": "Automated regression test suite",
+    "description": "Extend the Selenium suite to cover the five highest-traffic user journeys. Integrate with Jest for unit-level coverage reports. Target 80% overall coverage.",
+    "required_skill_tags": [
+      "selenium",
+      "jest",
+      "python"
+    ],
+    "estimated_effort_hours": 9,
+    "due_date": "2026-05-06T09:00:00.000Z",
+    "priority": 3
+  }
+]

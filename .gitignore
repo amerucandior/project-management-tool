@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment — never commit real credentials
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Claude Code local settings
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

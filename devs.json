@@ -1,0 +1,50 @@
+[
+  {
+    "id": 102925176,
+    "name": "Alice Chen",
+    "role": "backend",
+    "skill_tags": ["nodejs", "express", "postgres", "docker", "aws", "python"],
+    "skill_level": 5,
+    "max_concurrent_tasks": 3
+  },
+  {
+    "id": 102925176,
+    "name": "Bob Mensah",
+    "role": "frontend",
+    "skill_tags": ["react", "typescript", "css", "figma"],
+    "skill_level": 4,
+    "max_concurrent_tasks": 3
+  },
+  {
+    "id": 102925176,
+    "name": "Carol Osei",
+    "role": "fullstack",
+    "skill_tags": ["react", "nodejs", "mongodb", "graphql"],
+    "skill_level": 4,
+    "max_concurrent_tasks": 2
+  },
+  {
+    "id": 102925176,
+    "name": "David Park",
+    "role": "devops",
+    "skill_tags": ["docker", "kubernetes", "aws", "terraform", "ci-cd"],
+    "skill_level": 5,
+    "max_concurrent_tasks": 3
+  },
+  {
+    "id": 102925176,
+    "name": "Eve Nakamura",
+    "role": "qa",
+    "skill_tags": ["jest", "cypress", "python", "selenium"],
+    "skill_level": 3,
+    "max_concurrent_tasks": 4
+  },
+  {
+    "id": 102925176,
+    "name": "Frank Addo",
+    "role": "backend",
+    "skill_tags": ["python", "django", "postgres", "redis"],
+    "skill_level": 3,
+    "max_concurrent_tasks": 2
+  }
+]
